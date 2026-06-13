@@ -28,11 +28,16 @@ export const THEMES = {
                             inputBg: '#2f2f2f' } },
   claude:     { bg:'#262624', fg:'#f5f4f0', panel:'#30302e', border:'#4a4a47', red:'#c6613f' },
   cute:       { bg:'#fff0f5', fg:'#d4608a', panel:'#fff8fa', border:'#f0c0d0', red:'#ff6b9d' },
+  // Tango — the signature design-system theme (crimson rose on warm black).
+  // Pairs with structural styling in style.css scoped to [data-theme-name="tango"].
+  tango:      { bg:'#0c0b0c', fg:'#ECE8EA', panel:'#161315', border:'#2c2126', red:'#E8450C',
+                advanced: { sendBtnBg:'#E8450C', sendBtnHover:'#c5380a',
+                            userBubbleBg:'#1b1517', aiBubbleBg:'#131012', inputBg:'#161315' } },
 };
 
 const DEFAULT_THEME = 'dark';
-const LS_KEY = 'odysseus-theme';
-const CUSTOM_THEMES_KEY = 'odysseus-custom-themes';
+const LS_KEY = 'tango-theme';
+const CUSTOM_THEMES_KEY = 'tango-custom-themes';
 
 const FONT_MAP = {
   mono: "'Fira Code', monospace",
@@ -182,7 +187,7 @@ const ADV_KEYS = [
   { key: 'aiBubbleBg',         css: '--ai-bubble-bg',      label: 'AI Chat Bubble',   group: 'Chat Bubbles' },
   { key: 'bubbleBorder',       css: '--bubble-border',     label: 'Border Chat Bubble', group: 'Chat Bubbles' },
   { key: 'sidebarBg',          css: '--sidebar-bg',        label: 'Sidebar Bg',       group: 'Sidebar' },
-  { key: 'brandColor',         css: '--brand-color',       label: 'Odysseus Logo',    group: 'Sidebar' },
+  { key: 'brandColor',         css: '--brand-color',       label: 'Tango Logo',    group: 'Sidebar' },
   { key: 'hamburgerColor',     css: '--hamburger-color',   label: 'Hamburger Menu',   group: 'Sidebar' },
   { key: 'inputBg',            css: '--input-bg',          label: 'Input Bg',         group: 'Chat Input / Prompt Area' },
   { key: 'inputBorder',        css: '--input-border',      label: 'Input Border',     group: 'Chat Input / Prompt Area' },
@@ -460,6 +465,7 @@ export function save(name, colors, opts) {
     if (opts.frosted) obj.frosted = true;
   }
   Storage.setJSON(LS_KEY, obj);
+  try { document.documentElement.setAttribute('data-theme-name', name); } catch (e) {}
   _syncToServer(obj);
 }
 
@@ -737,6 +743,7 @@ export function initThemeUI() {
 
   // Init color pickers from current theme and apply syntax colors
   const currentColors = saved ? saved.colors : THEMES[DEFAULT_THEME];
+  try { document.documentElement.setAttribute('data-theme-name', saved ? saved.name : DEFAULT_THEME); } catch (e) {}
   applyColors(currentColors);
   syncPickers(currentColors);
 
@@ -1257,7 +1264,7 @@ export function initThemeUI() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'odysseus_' + (obj.name || 'theme') + '.json';
+      a.download = 'tango_' + (obj.name || 'theme') + '.json';
       a.click();
       URL.revokeObjectURL(url);
       newExp.innerHTML = '&#x2713; Downloaded!';

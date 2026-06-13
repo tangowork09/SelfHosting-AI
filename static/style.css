@@ -1,5 +1,5 @@
 /* ============================================ */
-/* Odysseus UI — Consolidated Stylesheet        */
+/* Tango UI — Consolidated Stylesheet        */
 /* ============================================ */
 
 
@@ -5250,7 +5250,7 @@ body.bg-pattern-sparkles {
     /* (legacy toolbar-toggle styles removed — now using .vis-* classes) */
 
     /* Demo highlight pulse */
-    .odysseus-highlight {
+    .tango-highlight {
       outline: 2px solid var(--accent, var(--red)) !important;
       outline-offset: 1px;
       box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, var(--red)) 18%, transparent);
@@ -5378,7 +5378,7 @@ body.bg-pattern-sparkles {
     @media (prefers-reduced-motion: reduce) {
       .th-cursor, .th-modal-group, .th-zone { animation: none !important; }
     }
-    .odysseus-hl-label {
+    .tango-hl-label {
       position: absolute;
       top: -22px;
       left: 8px;
@@ -20352,7 +20352,7 @@ body.gallery-selecting .gallery-dl-btn,
 
 /* Welcome name — left-to-right wipe with a touch of horizontal stretch.
    Fires on initial render via the .welcome-name rule; restarts on Nobody⇄
-   Odysseus toggle via JS reflow trick. */
+   Tango toggle via JS reflow trick. */
 .welcome-name {
   transform-origin: left center;
   animation: welcome-name-reveal 0.55s cubic-bezier(0.34, 1.32, 0.55, 1) both;
@@ -34456,3 +34456,94 @@ body.theme-frosted .modal {
   background-color: color-mix(in srgb, var(--accent, var(--red)) 10%, transparent);
   transform: translateX(1px);
 }
+
+/* ============================================================
+   TANGO DESIGN SYSTEM  —  scoped to [data-theme-name="tango"]
+   A structural refresh layered on top of the Tango color theme:
+   softer radii, refined borders, depth, gradient accents, motion.
+   Fully opt-in (only active when the Tango theme is selected).
+   ============================================================ */
+:root[data-theme-name="tango"]{
+  --tg-accent:#E8450C; --tg-accent2:#ff6a3d;
+  --tg-radius:12px; --tg-radius-sm:9px;
+  --tg-shadow:0 6px 22px rgba(0,0,0,.45); --tg-shadow-sm:0 2px 8px rgba(0,0,0,.35);
+  --tg-ring:0 0 0 3px rgba(232,69,12,.16);
+  scroll-behavior:smooth;
+}
+:root[data-theme-name="tango"] body,
+:root[data-theme-name="tango"]{
+  background:
+    radial-gradient(1100px 620px at 78% -12%, #1b1310 0%, transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, #160d10 0%, transparent 55%),
+    var(--bg);
+  background-attachment:fixed;
+}
+/* cards / panels / sidebar */
+:root[data-theme-name="tango"] .sidebar,
+:root[data-theme-name="tango"] .panel,
+:root[data-theme-name="tango"] .card,
+:root[data-theme-name="tango"] .modal,
+:root[data-theme-name="tango"] .popup,
+:root[data-theme-name="tango"] .dropdown{
+  border-radius:var(--tg-radius)!important;
+  border-color:var(--border)!important;
+  box-shadow:var(--tg-shadow-sm);
+}
+:root[data-theme-name="tango"] .modal,
+:root[data-theme-name="tango"] .popup{ box-shadow:var(--tg-shadow); }
+/* inputs */
+:root[data-theme-name="tango"] input:not([type=checkbox]):not([type=radio]):not([type=range]),
+:root[data-theme-name="tango"] textarea,
+:root[data-theme-name="tango"] select{
+  border-radius:var(--tg-radius-sm)!important;
+  transition:border-color .16s, box-shadow .16s, background .16s;
+}
+:root[data-theme-name="tango"] input:focus,
+:root[data-theme-name="tango"] textarea:focus,
+:root[data-theme-name="tango"] select:focus{
+  outline:none!important; border-color:var(--tg-accent)!important; box-shadow:var(--tg-ring)!important;
+}
+/* buttons */
+:root[data-theme-name="tango"] button,
+:root[data-theme-name="tango"] .btn{
+  border-radius:var(--tg-radius-sm)!important;
+  transition:transform .12s ease, filter .16s ease, background .16s ease, border-color .16s ease;
+}
+:root[data-theme-name="tango"] button:hover,
+:root[data-theme-name="tango"] .btn:hover{ transform:translateY(-1px); }
+:root[data-theme-name="tango"] button:active,
+:root[data-theme-name="tango"] .btn:active{ transform:translateY(0); }
+/* primary / send buttons get the signature gradient */
+:root[data-theme-name="tango"] .send-btn,
+:root[data-theme-name="tango"] button.primary,
+:root[data-theme-name="tango"] .btn-primary,
+:root[data-theme-name="tango"] #send-btn{
+  background:linear-gradient(135deg,var(--tg-accent),var(--tg-accent2))!important;
+  border:none!important; color:#fff!important; box-shadow:0 4px 14px rgba(232,69,12,.3);
+}
+:root[data-theme-name="tango"] .send-btn:hover,
+:root[data-theme-name="tango"] button.primary:hover,
+:root[data-theme-name="tango"] #send-btn:hover{ filter:brightness(1.1); }
+/* sidebar items */
+:root[data-theme-name="tango"] .list-item{
+  border-radius:var(--tg-radius-sm); transition:background .15s, color .15s, transform .12s;
+}
+:root[data-theme-name="tango"] .list-item:hover{
+  background:color-mix(in srgb, var(--tg-accent) 12%, transparent); transform:translateX(2px);
+}
+:root[data-theme-name="tango"] .list-item.active,
+:root[data-theme-name="tango"] .list-item.selected{
+  background:color-mix(in srgb, var(--tg-accent) 18%, transparent);
+  box-shadow:inset 2px 0 0 var(--tg-accent);
+}
+/* message bubbles */
+:root[data-theme-name="tango"] .msg{ border-radius:var(--tg-radius)!important; }
+/* scrollbars */
+:root[data-theme-name="tango"] ::-webkit-scrollbar{ width:9px; height:9px; }
+:root[data-theme-name="tango"] ::-webkit-scrollbar-thumb{
+  background:#2c2126; border-radius:6px; border:2px solid transparent; background-clip:padding-box;
+}
+:root[data-theme-name="tango"] ::-webkit-scrollbar-thumb:hover{ background:#43303a; background-clip:padding-box; }
+/* links + accents */
+:root[data-theme-name="tango"] a{ color:var(--tg-accent2); }
+:root[data-theme-name="tango"] ::selection{ background:rgba(232,69,12,.32); }

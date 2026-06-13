@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-visual">
-<title>Odysseus — Login</title>
+<title>Tango — Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600&display=swap">
 <script nonce="{{CSP_NONCE}}">
 (function(){
   // Per-theme bg-effect defaults — mirrors THEME_DEFAULT_* maps in
@@ -20,7 +23,7 @@
   };
   var THEME_DEFAULT_INTENSITY = { midnight:0.5, terminal:0.8, organs:0.65 };
   try {
-    var t = JSON.parse(localStorage.getItem('odysseus-theme'));
+    var t = JSON.parse(localStorage.getItem('tango-theme'));
     var s = document.documentElement.style;
     if (t && t.colors) {
       var c = t.colors;
@@ -85,7 +88,7 @@
   @font-face { font-family: 'Fira Code'; font-weight: 400; font-style: normal; font-display: swap; src: url('/static/fonts/FiraCode-Regular.woff2') format('woff2'); }
   @font-face { font-family: 'Fira Code'; font-weight: 600; font-style: normal; font-display: swap; src: url('/static/fonts/FiraCode-SemiBold.woff2') format('woff2'); }
   /* Mirror the main app's :root defaults (static/style.css ~line 18) so an
-     uncustomized theme — or a fresh browser with no `odysseus-theme` in
+     uncustomized theme — or a fresh browser with no `tango-theme` in
      localStorage — renders the login page in the same palette as the rest
      of the app instead of a different greys+offwhite scheme. */
   :root {
@@ -134,7 +137,7 @@
     font-family: 'Fira Code', monospace;
     font-size: 2rem; font-weight: 600;
     letter-spacing: 0.04em;
-    /* Same gradient as the main app's welcome-screen "Odysseus" title
+    /* Same gradient as the main app's welcome-screen "Tango" title
        (static/style.css #welcome-screen .welcome-name) so the brand
        wordmark is consistent across login + first-launch screens. */
     background: linear-gradient(135deg, var(--brand-color, var(--red)), color-mix(in srgb, var(--brand-color, var(--red)) 60%, var(--fg)));
@@ -220,12 +223,125 @@
     vertical-align: -3px;
   }
   @keyframes login-spin { to { transform: rotate(360deg); } }
+
+  /* ================= TANGO LOGIN — cinematic crimson ================= */
+  :root{ --tg:#E8450C; --tg2:#ff7a4d; --rose:#c5304a; --ink:#0a0809; --paper:#f3e8e4; }
+  @keyframes tgDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-44px) scale(1.12)}100%{transform:translate(0,0) scale(1)}}
+  @keyframes tgRise{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes tgIcon{0%{opacity:0;transform:translateY(18px) scale(.7) rotate(-10deg)}100%{opacity:1;transform:none}}
+  @keyframes tgHalo{0%,100%{opacity:.4;transform:translateX(-50%) scale(1)}50%{opacity:.85;transform:translateX(-50%) scale(1.12)}}
+  @keyframes tgSweep{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+  @keyframes tgPetal{0%{transform:translateY(-8vh) translateX(0) rotate(0);opacity:0}10%{opacity:.5}90%{opacity:.4}100%{transform:translateY(108vh) translateX(40px) rotate(220deg);opacity:0}}
+  @keyframes tgStagger{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  body{
+    align-items:center; justify-content:center; padding:0 !important; overflow:hidden;
+    font-family:'Inter Tight','Fira Code',system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 720px at 78% -12%, #34160f 0%, transparent 55%),
+      radial-gradient(900px 640px at -10% 115%, #210d14 0%, transparent 52%),
+      radial-gradient(700px 700px at 50% 130%, #15090c 0%, transparent 60%),
+      #09070a !important;
+  }
+  /* fine film grain overlay */
+  body::after{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* drifting light orbs */
+  .orb{ position:fixed; border-radius:50%; filter:blur(90px); z-index:0; pointer-events:none; }
+  .orb.a{ width:460px;height:460px; left:2%; top:6%; background:radial-gradient(circle,rgba(232,69,12,.28),transparent 70%); animation:tgDrift 17s ease-in-out infinite; }
+  .orb.b{ width:380px;height:380px; right:4%; bottom:4%; background:radial-gradient(circle,rgba(197,48,74,.24),transparent 70%); animation:tgDrift 22s ease-in-out infinite reverse; }
+  .orb.c{ width:300px;height:300px; left:48%; top:60%; background:radial-gradient(circle,rgba(255,122,77,.14),transparent 70%); animation:tgDrift 26s ease-in-out infinite; }
+  /* falling petals */
+  .petal{ position:fixed; top:-6vh; width:9px; height:9px; z-index:0; pointer-events:none;
+    background:linear-gradient(135deg,var(--rose),var(--tg)); border-radius:0 100% 0 100%; opacity:.4;
+    animation:tgPetal linear infinite; }
+
+  .card{
+    background:linear-gradient(168deg,rgba(30,21,23,.72),rgba(13,10,12,.82)) !important;
+    backdrop-filter:blur(26px) saturate(1.25); -webkit-backdrop-filter:blur(26px) saturate(1.25);
+    border:1px solid rgba(255,255,255,.08) !important; border-radius:26px !important;
+    padding:2.9rem 2.5rem 2.2rem !important; width:408px !important; max-width:92vw;
+    box-shadow:0 40px 110px rgba(0,0,0,.65), 0 1px 0 rgba(255,255,255,.06) inset, 0 0 80px rgba(232,69,12,.08);
+    position:relative; z-index:2; overflow:visible;
+    animation:tgRise .6s cubic-bezier(.16,.84,.3,1) both;
+  }
+  /* crimson hairline glow on top edge */
+  .card::before{ content:""; position:absolute; inset:0 0 auto 0; height:1px; border-radius:26px 26px 0 0;
+    background:linear-gradient(90deg,transparent,rgba(232,69,12,.7),transparent); }
+
+  .brand{ text-align:center; margin-bottom:2rem; position:relative; }
+  .brand::after{ /* halo behind icon */
+    content:""; position:absolute; left:50%; top:-6px; width:150px; height:150px; z-index:0;
+    background:radial-gradient(circle,rgba(232,69,12,.45),transparent 64%); filter:blur(26px);
+    transform:translateX(-50%); animation:tgHalo 5.5s ease-in-out infinite; }
+  .app-icon{
+    width:96px; height:96px; border-radius:23px; display:block; margin:0 auto 1.1rem;
+    box-shadow:0 18px 48px rgba(232,69,12,.4), 0 0 0 1px rgba(255,255,255,.08) inset;
+    position:relative; z-index:1;
+    animation:tgIcon .7s cubic-bezier(.18,.8,.25,1) both .08s;
+  }
+  .wordmark{
+    position:relative; z-index:1;
+    font-family:'Fraunces','Georgia',serif; font-weight:600; font-optical-sizing:auto;
+    font-size:2.7rem; line-height:1; letter-spacing:-.01em;
+    color:#f6ece8 !important;           /* SOLID — never invisible */
+    text-shadow:0 2px 30px rgba(232,69,12,.35);
+    animation:tgStagger .6s ease both .22s;
+  }
+  .tagline{
+    font-family:'Inter Tight',sans-serif; font-size:.66rem; font-weight:500;
+    letter-spacing:.34em; text-transform:uppercase; color:rgba(243,232,228,.42);
+    margin-top:.7rem; animation:tgStagger .6s ease both .3s;
+  }
+
+  .setup-note{ color:rgba(243,232,228,.6); }
+  label{ font-family:'Inter Tight',sans-serif; letter-spacing:.12em; text-transform:uppercase; font-size:.68rem !important; opacity:.5; margin-bottom:.4rem; }
+  .pw-wrapper, form > label, #confirmGroup{ animation:tgStagger .5s ease both .36s; }
+  input:not(.remember-check){
+    font-family:'Inter Tight',sans-serif; font-size:.95rem;
+    background:rgba(0,0,0,.34) !important; border:1px solid rgba(255,255,255,.09) !important;
+    border-radius:13px !important; padding:.82rem 1rem !important; color:var(--paper) !important;
+    transition:border-color .18s, box-shadow .18s, background .18s;
+  }
+  input:not(.remember-check)::placeholder{ color:rgba(243,232,228,.3); }
+  input:not(.remember-check):focus{
+    border-color:rgba(232,69,12,.7) !important; background:rgba(0,0,0,.45) !important;
+    box-shadow:0 0 0 3px rgba(232,69,12,.16) !important;
+  }
+  button#submitBtn, form button[type=submit]{
+    font-family:'Inter Tight',sans-serif; font-weight:600; letter-spacing:.04em; font-size:1rem;
+    background:linear-gradient(110deg,#ff7a3d,var(--tg) 45%,#c5380a) !important;
+    background-size:200% 100% !important; border:none !important; border-radius:13px !important;
+    color:#fff !important; padding:.9rem !important; margin-top:.5rem;
+    box-shadow:0 10px 30px rgba(232,69,12,.36); cursor:pointer;
+    transition:transform .14s, box-shadow .18s, filter .18s; animation:tgStagger .5s ease both .44s;
+  }
+  button#submitBtn:hover, form button[type=submit]:hover{ filter:brightness(1.08); transform:translateY(-2px); box-shadow:0 16px 40px rgba(232,69,12,.5); animation:tgSweep 2s linear infinite; }
+  button#submitBtn:active, form button[type=submit]:active{ transform:translateY(0); }
+  .toggle{ color:rgba(243,232,228,.45); } .toggle a{ color:var(--tg2); font-weight:500; } .toggle a:hover{ color:#fff; }
+  .error{ color:#ff7a7a; }
+  .version-label{
+    position:fixed !important; left:50%; bottom:20px; right:auto !important; transform:translateX(-50%);
+    z-index:2; font-family:'Inter Tight',sans-serif; font-size:.7rem; letter-spacing:.18em;
+    text-transform:uppercase; color:rgba(243,232,228,.28) !important; opacity:1 !important;
+  }
 </style>
 </head>
 <body>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<div class="petal" style="left:12%;animation-duration:14s;animation-delay:0s"></div>
+<div class="petal" style="left:26%;animation-duration:19s;animation-delay:4s"></div>
+<div class="petal" style="left:43%;animation-duration:16s;animation-delay:8s"></div>
+<div class="petal" style="left:61%;animation-duration:21s;animation-delay:2s"></div>
+<div class="petal" style="left:74%;animation-duration:15s;animation-delay:6s"></div>
+<div class="petal" style="left:88%;animation-duration:18s;animation-delay:10s"></div>
 <div class="card">
-  <div class="logo">
-    <svg class="logo-boat" viewBox="0 0 32 32"><path d="M16 4L16 22L6 22Z" fill="currentColor"/><path d="M16 8L16 22L24 22Z" fill="currentColor" opacity="0.6"/><path d="M4 24Q10 20 16 24Q22 28 28 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span>Odysseus</span>
+  <div class="brand">
+    <img class="app-icon" src="/static/tango-icon.png" alt="Tango" width="92" height="92">
+    <div class="wordmark">Tango</div>
+    <div class="tagline">self-hosted AI workspace</div>
   </div>
   <p class="setup-note" id="setupNote" style="display:none"></p>
 
@@ -277,13 +393,13 @@
     const vr = await fetch('/api/version');
     if (vr.ok) {
       const vd = await vr.json();
-      document.getElementById('version-label').textContent = 'v' + vd.version;
+      document.getElementById('version-label').textContent = 'Tango · v1.0';
     }
   } catch(e) {}
 
   // Prefill last username
   const usernameInput = document.getElementById('username');
-  const savedUser = localStorage.getItem('odysseus-last-user');
+  const savedUser = localStorage.getItem('tango-last-user');
   if (savedUser && usernameInput) {
     usernameInput.value = savedUser;
     document.getElementById('password').focus();
@@ -430,8 +546,8 @@
     const remember = document.getElementById('remember').checked;
     function finishLogin() {
       const _rem = document.getElementById('remember').checked;
-      if (_rem) localStorage.setItem('odysseus-last-user', username);
-      else localStorage.removeItem('odysseus-last-user');
+      if (_rem) localStorage.setItem('tango-last-user', username);
+      else localStorage.removeItem('tango-last-user');
       sessionStorage.removeItem('ody-session-active');
       submitBtn.innerHTML = '<span class="login-spinner" aria-hidden="true"></span>';
       submitBtn.disabled = true;
