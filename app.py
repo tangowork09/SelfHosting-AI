@@ -519,6 +519,14 @@ app.include_router(setup_chat_routes(
 from routes.research_routes import setup_research_routes
 app.include_router(setup_research_routes(research_handler, session_manager=session_manager))
 
+# Design — Atlas UI artifact generator (local-model HTML generation + live preview)
+from routes.design_routes import setup_design_routes
+app.include_router(setup_design_routes())
+
+# Self-Evolve — reflection + capture loop (Phase A; LoRA training is Phase B)
+from routes.evolve_routes import setup_evolve_routes
+app.include_router(setup_evolve_routes(memory_manager, memory_vector=memory_vector, skills_manager=skills_manager))
+
 # History
 from routes.history_routes import setup_history_routes
 app.include_router(setup_history_routes(session_manager))

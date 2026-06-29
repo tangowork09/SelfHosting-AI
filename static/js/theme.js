@@ -33,6 +33,14 @@ export const THEMES = {
   tango:      { bg:'#0c0b0c', fg:'#ECE8EA', panel:'#161315', border:'#2c2126', red:'#E8450C',
                 advanced: { sendBtnBg:'#E8450C', sendBtnHover:'#c5380a',
                             userBubbleBg:'#1b1517', aiBubbleBg:'#131012', inputBg:'#161315' } },
+  // Liquid Glass — iOS-26-style smoked-glass surfaces over deep black with
+  // crimson specular accents. The real depth comes from structural styling in
+  // style.css scoped to [data-theme-name="liquidglass"] (refraction rim,
+  // specular highlights, layered blur). Ships frosted-on by default.
+  liquidglass:{ bg:'#08070a', fg:'#F4F1F6', panel:'#17141c', border:'#352b3e', red:'#FF5A2C',
+                advanced: { sendBtnBg:'#FF5A2C', sendBtnHover:'#e8450c',
+                            userBubbleBg:'#221a2b', aiBubbleBg:'#16121d', inputBg:'#1a1622',
+                            bubbleBorder:'#3a2f45' } },
 };
 
 const DEFAULT_THEME = 'dark';
@@ -62,6 +70,7 @@ const THEME_DEFAULT_PATTERN = {
   organs:     'rain',
   ume:        'petals',
   cute:       'sparkles',
+  liquidglass:'none',
 };
 
 // Default effect colors for specific themes (overrides --fg)
@@ -82,6 +91,7 @@ const THEME_DEFAULT_INTENSITY = {
 // Default frosted-glass state per theme. Themes not listed default to false.
 const THEME_DEFAULT_FROSTED = {
   lavender:   true,
+  liquidglass: true,
 };
 
 // ── Custom theme persistence ──
@@ -635,7 +645,7 @@ export function initThemeUI() {
         <span style="background:${c.fg}"></span>
         <span style="background:${c.red}"></span>
       </div>
-      ${name === 'dark' ? 'original' : (name === 'gpt' ? 'GPT' : name)}
+      ${name === 'dark' ? 'original' : (name === 'gpt' ? 'GPT' : (name === 'liquidglass' ? 'Liquid Glass' : name))}
     </div>
   `).join('');
 

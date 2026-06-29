@@ -34547,3 +34547,363 @@ body.theme-frosted .modal {
 /* links + accents */
 :root[data-theme-name="tango"] a{ color:var(--tg-accent2); }
 :root[data-theme-name="tango"] ::selection{ background:rgba(232,69,12,.32); }
+
+/* ============================================================
+   LIQUID GLASS  —  scoped to [data-theme-name="liquidglass"]
+   iOS-26-style smoked glass: layered backdrop blur, specular
+   edge highlights, refraction sheen, crimson accents.
+   WebKit-safe (no feDisplacementMap — that's Chromium-only and
+   Tango runs in WKWebView). Depth comes from layered gradients +
+   inset box-shadow rims, not SVG. Fully opt-in.
+   ============================================================ */
+:root[data-theme-name="liquidglass"]{
+  --lg-accent:#FF5A2C; --lg-accent2:#ff8a5c;
+  --lg-radius:18px; --lg-radius-sm:13px; --lg-radius-lg:24px;
+  --lg-blur:30px; --lg-sat:185%; --lg-bright:1.06;
+  /* translucent glass body tint — lets the page refract through */
+  --lg-tint:color-mix(in srgb, var(--panel) 46%, transparent);
+  --lg-tint-soft:color-mix(in srgb, var(--panel) 30%, transparent);
+  /* specular highlight stack: bright top rim, soft full rim, dark bottom depth */
+  --lg-spec:rgba(255,255,255,.50);
+  --lg-spec-soft:rgba(255,255,255,.10);
+  --lg-depth:rgba(0,0,0,.40);
+  --lg-rim:0 1px 0 var(--lg-spec) inset,
+           0 0 0 1px var(--lg-spec-soft) inset,
+           0 -1px 0 var(--lg-depth) inset;
+  --lg-shadow:0 14px 44px rgba(0,0,0,.55), 0 4px 12px rgba(0,0,0,.35);
+  --lg-ring:0 0 0 3px rgba(255,90,44,.22);
+  /* diagonal glass sheen — fakes the refractive light-bend across the pane */
+  --lg-sheen:linear-gradient(135deg,
+              rgba(255,255,255,.12) 0%,
+              rgba(255,255,255,.04) 34%,
+              transparent 56%),
+            radial-gradient(130% 90% at 18% 0%,
+              rgba(255,255,255,.10), transparent 55%);
+  scroll-behavior:smooth;
+}
+/* rich backdrop so the blur has color to lens through */
+:root[data-theme-name="liquidglass"] body,
+:root[data-theme-name="liquidglass"]{
+  background:
+    radial-gradient(1200px 720px at 82% -12%, #2a1320 0%, transparent 58%),
+    radial-gradient(1000px 720px at -12% 112%, #161029 0%, transparent 54%),
+    radial-gradient(900px 700px at 50% 48%, #120b18 0%, var(--bg) 100%) !important;
+  background-attachment:fixed !important;
+}
+
+/* ── core glass surfaces ───────────────────────────────────── */
+:root[data-theme-name="liquidglass"] #sidebar,
+:root[data-theme-name="liquidglass"] .modal-content,
+:root[data-theme-name="liquidglass"] .doclib-modal-content,
+:root[data-theme-name="liquidglass"] .gallery-modal-content,
+:root[data-theme-name="liquidglass"] .notes-pane,
+:root[data-theme-name="liquidglass"] .research-pane,
+:root[data-theme-name="liquidglass"] .calendar-pane,
+:root[data-theme-name="liquidglass"] .cookbook-pane,
+:root[data-theme-name="liquidglass"] .doc-pane,
+:root[data-theme-name="liquidglass"] .doc-pane-floating,
+:root[data-theme-name="liquidglass"] .cp-popover,
+:root[data-theme-name="liquidglass"] .dropdown,
+:root[data-theme-name="liquidglass"] .overflow-menu,
+:root[data-theme-name="liquidglass"] .doc-tab-dropdown,
+:root[data-theme-name="liquidglass"] .email-reader,
+:root[data-theme-name="liquidglass"] .gallery-detail-menu,
+:root[data-theme-name="liquidglass"] .popup,
+:root[data-theme-name="liquidglass"] #theme-popup .modal-content{
+  background-color:var(--lg-tint) !important;
+  background-image:var(--lg-sheen) !important;
+  backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bright)) !important;
+  -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bright)) !important;
+  border:1px solid var(--lg-spec-soft) !important;
+  border-radius:var(--lg-radius) !important;
+  box-shadow:var(--lg-shadow), var(--lg-rim) !important;
+}
+/* big primary surfaces get a rounder radius + heavier float */
+:root[data-theme-name="liquidglass"] .modal-content,
+:root[data-theme-name="liquidglass"] .notes-pane,
+:root[data-theme-name="liquidglass"] .research-pane,
+:root[data-theme-name="liquidglass"] .calendar-pane,
+:root[data-theme-name="liquidglass"] .cookbook-pane,
+:root[data-theme-name="liquidglass"] #sidebar{
+  border-radius:var(--lg-radius-lg) !important;
+}
+/* sticky headers + sub-bars stay transparent so they don't stack a darker band */
+:root[data-theme-name="liquidglass"] .sidebar-header,
+:root[data-theme-name="liquidglass"] .sidebar-user-bar,
+:root[data-theme-name="liquidglass"] .modal-header,
+:root[data-theme-name="liquidglass"] .research-pane-header,
+:root[data-theme-name="liquidglass"] .notes-mobile-grabber{
+  background:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  border-bottom:1px solid var(--lg-spec-soft) !important;
+}
+/* inner cards: near-transparent so the parent glass dominates */
+:root[data-theme-name="liquidglass"] .modal-content .admin-card,
+:root[data-theme-name="liquidglass"] .doclib-modal-content .admin-card,
+:root[data-theme-name="liquidglass"] .gallery-modal-content .admin-card,
+:root[data-theme-name="liquidglass"] #theme-popup .admin-card,
+:root[data-theme-name="liquidglass"] .card{
+  background:color-mix(in srgb, var(--panel) 16%, transparent) !important;
+  background-image:var(--lg-sheen) !important;
+  border:1px solid var(--lg-spec-soft) !important;
+  border-radius:var(--lg-radius-sm) !important;
+  box-shadow:var(--lg-rim) !important;
+  backdrop-filter:blur(8px) saturate(140%) !important;
+  -webkit-backdrop-filter:blur(8px) saturate(140%) !important;
+}
+/* modal backdrop: light tint so the page refracts through the open glass */
+:root[data-theme-name="liquidglass"] .modal{
+  background:color-mix(in srgb, #000 18%, transparent) !important;
+  backdrop-filter:blur(2px) !important;
+  -webkit-backdrop-filter:blur(2px) !important;
+}
+
+/* ── icon rail: vertical glass strip ───────────────────────── */
+:root[data-theme-name="liquidglass"] #icon-rail{
+  background:var(--lg-tint-soft) !important;
+  background-image:var(--lg-sheen) !important;
+  backdrop-filter:blur(22px) saturate(170%) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(170%) !important;
+  border-right:1px solid var(--lg-spec-soft);
+  box-shadow:var(--lg-rim);
+}
+:root[data-theme-name="liquidglass"] #icon-rail button:hover,
+:root[data-theme-name="liquidglass"] .icon-rail-btn:hover{
+  background:color-mix(in srgb, var(--lg-accent) 16%, transparent) !important;
+  border-radius:var(--lg-radius-sm);
+}
+
+/* ── inputs: glass wells ───────────────────────────────────── */
+:root[data-theme-name="liquidglass"] input:not([type=checkbox]):not([type=radio]):not([type=range]),
+:root[data-theme-name="liquidglass"] textarea,
+:root[data-theme-name="liquidglass"] select,
+:root[data-theme-name="liquidglass"] .chat-input-bar{
+  background:color-mix(in srgb, var(--panel) 38%, transparent) !important;
+  border:1px solid var(--lg-spec-soft) !important;
+  border-radius:var(--lg-radius-sm) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 2px rgba(0,0,0,.25) !important;
+  backdrop-filter:blur(12px) saturate(150%) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(150%) !important;
+  transition:border-color .18s, box-shadow .18s, background .18s;
+}
+:root[data-theme-name="liquidglass"] input:focus,
+:root[data-theme-name="liquidglass"] textarea:focus,
+:root[data-theme-name="liquidglass"] select:focus{
+  outline:none !important;
+  border-color:var(--lg-accent) !important;
+  box-shadow:var(--lg-ring), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+
+/* ── buttons: glass pills + crimson liquid primary ─────────── */
+:root[data-theme-name="liquidglass"] button,
+:root[data-theme-name="liquidglass"] .btn{
+  border-radius:var(--lg-radius-sm) !important;
+  border:1px solid var(--lg-spec-soft);
+  background:color-mix(in srgb, var(--panel) 34%, transparent);
+  background-image:var(--lg-sheen);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+  backdrop-filter:blur(10px) saturate(150%);
+  -webkit-backdrop-filter:blur(10px) saturate(150%);
+  transition:transform .12s ease, filter .18s ease, background .18s ease, box-shadow .18s ease;
+}
+:root[data-theme-name="liquidglass"] button:hover,
+:root[data-theme-name="liquidglass"] .btn:hover{
+  transform:translateY(-1px);
+  filter:brightness(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 6px 18px rgba(0,0,0,.4);
+}
+:root[data-theme-name="liquidglass"] button:active,
+:root[data-theme-name="liquidglass"] .btn:active{ transform:translateY(0); filter:brightness(.96); }
+/* primary / send: liquid crimson with glossy specular cap */
+:root[data-theme-name="liquidglass"] .send-btn,
+:root[data-theme-name="liquidglass"] button.primary,
+:root[data-theme-name="liquidglass"] .btn-primary,
+:root[data-theme-name="liquidglass"] #send-btn{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.30), transparent 45%),
+    linear-gradient(135deg, var(--lg-accent), var(--lg-accent2)) !important;
+  border:1px solid rgba(255,255,255,.25) !important;
+  color:#fff !important;
+  box-shadow:0 6px 20px rgba(255,90,44,.40), inset 0 1px 0 rgba(255,255,255,.5) !important;
+}
+:root[data-theme-name="liquidglass"] .send-btn:hover,
+:root[data-theme-name="liquidglass"] button.primary:hover,
+:root[data-theme-name="liquidglass"] .btn-primary:hover,
+:root[data-theme-name="liquidglass"] #send-btn:hover{ filter:brightness(1.1) saturate(1.05); }
+
+/* ── sidebar list items: liquid highlight slide ────────────── */
+:root[data-theme-name="liquidglass"] .list-item{
+  border-radius:var(--lg-radius-sm);
+  transition:background .16s, color .16s, transform .12s, box-shadow .16s;
+}
+:root[data-theme-name="liquidglass"] .list-item:hover{
+  background:color-mix(in srgb, var(--lg-accent) 12%, transparent);
+  transform:translateX(2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+}
+:root[data-theme-name="liquidglass"] .list-item.active,
+:root[data-theme-name="liquidglass"] .list-item.selected{
+  background:color-mix(in srgb, var(--lg-accent) 20%, transparent);
+  box-shadow:inset 2px 0 0 var(--lg-accent), inset 0 1px 0 rgba(255,255,255,.14);
+}
+
+/* ── chat bubbles: glass, user bubble crimson-tinted ───────── */
+:root[data-theme-name="liquidglass"] .msg{
+  border-radius:var(--lg-radius) !important;
+  border:1px solid var(--lg-spec-soft) !important;
+  background-image:var(--lg-sheen) !important;
+  box-shadow:var(--lg-rim) !important;
+  backdrop-filter:blur(10px) saturate(150%);
+  -webkit-backdrop-filter:blur(10px) saturate(150%);
+}
+:root[data-theme-name="liquidglass"] .msg.msg-user{
+  background-color:color-mix(in srgb, var(--lg-accent) 18%, transparent) !important;
+}
+:root[data-theme-name="liquidglass"] .msg.msg-ai{
+  background-color:color-mix(in srgb, var(--panel) 40%, transparent) !important;
+}
+
+/* ── toggles / switches ────────────────────────────────────── */
+:root[data-theme-name="liquidglass"] .toggle,
+:root[data-theme-name="liquidglass"] .switch{
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35), inset 0 0 0 1px var(--lg-spec-soft);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+:root[data-theme-name="liquidglass"] .toggle.active,
+:root[data-theme-name="liquidglass"] .switch.active,
+:root[data-theme-name="liquidglass"] input:checked + .slider{
+  background:linear-gradient(135deg,var(--lg-accent),var(--lg-accent2)) !important;
+  box-shadow:0 2px 8px rgba(255,90,44,.4), inset 0 1px 0 rgba(255,255,255,.4) !important;
+}
+
+/* ── code blocks: dark frosted slab ────────────────────────── */
+:root[data-theme-name="liquidglass"] pre,
+:root[data-theme-name="liquidglass"] .code-block,
+:root[data-theme-name="liquidglass"] .hl{
+  border:1px solid var(--lg-spec-soft) !important;
+  border-radius:var(--lg-radius-sm) !important;
+  background-color:color-mix(in srgb, #000 35%, transparent) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+
+/* ── tables / badges / tooltips ────────────────────────────── */
+:root[data-theme-name="liquidglass"] table th{
+  background:color-mix(in srgb, var(--panel) 40%, transparent) !important;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+:root[data-theme-name="liquidglass"] .badge,
+:root[data-theme-name="liquidglass"] .tag,
+:root[data-theme-name="liquidglass"] .pill{
+  border:1px solid var(--lg-spec-soft) !important;
+  background:color-mix(in srgb, var(--panel) 34%, transparent) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16) !important;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+:root[data-theme-name="liquidglass"] .tooltip,
+:root[data-theme-name="liquidglass"] [role="tooltip"]{
+  background:var(--lg-tint) !important;
+  border:1px solid var(--lg-spec-soft) !important;
+  box-shadow:var(--lg-shadow), var(--lg-rim) !important;
+  backdrop-filter:blur(20px) saturate(170%) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(170%) !important;
+}
+
+/* ── scrollbars: translucent glass thumb ───────────────────── */
+:root[data-theme-name="liquidglass"] ::-webkit-scrollbar{ width:10px; height:10px; }
+:root[data-theme-name="liquidglass"] ::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.14); border-radius:8px;
+  border:2px solid transparent; background-clip:padding-box;
+}
+:root[data-theme-name="liquidglass"] ::-webkit-scrollbar-thumb:hover{
+  background:color-mix(in srgb, var(--lg-accent) 50%, rgba(255,255,255,.2)); background-clip:padding-box;
+}
+
+/* ── links + selection ─────────────────────────────────────── */
+:root[data-theme-name="liquidglass"] a{ color:var(--lg-accent2); }
+:root[data-theme-name="liquidglass"] ::selection{ background:rgba(255,90,44,.32); }
+
+/* ── Liquid Glass MOTION layer ─────────────────────────────────
+   iOS-style "light responds to you". All WebKit-safe (no SVG
+   displacement). Three moving parts:
+   1. specular highlight glides toward the pointer (JS sets
+      --lg-px/--lg-py per surface; @property lets them tween).
+   2. buttons flex with a spring on press.
+   3. primary buttons get a one-shot light sweep on hover.
+   ─────────────────────────────────────────────────────────────── */
+@property --lg-px{ syntax:'<percentage>'; inherits:false; initial-value:50%; }
+@property --lg-py{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
+
+/* pointer-reactive specular — a soft light that follows the cursor
+   across each glass surface and eases into place. */
+:root[data-theme-name="liquidglass"] #sidebar,
+:root[data-theme-name="liquidglass"] .modal-content,
+:root[data-theme-name="liquidglass"] .doclib-modal-content,
+:root[data-theme-name="liquidglass"] .gallery-modal-content,
+:root[data-theme-name="liquidglass"] .notes-pane,
+:root[data-theme-name="liquidglass"] .research-pane,
+:root[data-theme-name="liquidglass"] .calendar-pane,
+:root[data-theme-name="liquidglass"] .cookbook-pane,
+:root[data-theme-name="liquidglass"] .doc-pane,
+:root[data-theme-name="liquidglass"] .doc-pane-floating,
+:root[data-theme-name="liquidglass"] .cp-popover,
+:root[data-theme-name="liquidglass"] .dropdown,
+:root[data-theme-name="liquidglass"] .overflow-menu,
+:root[data-theme-name="liquidglass"] .doc-tab-dropdown,
+:root[data-theme-name="liquidglass"] .email-reader,
+:root[data-theme-name="liquidglass"] .gallery-detail-menu,
+:root[data-theme-name="liquidglass"] .popup,
+:root[data-theme-name="liquidglass"] .msg{
+  background-image:
+    radial-gradient(240px circle at var(--lg-px) var(--lg-py),
+      rgba(255,255,255,.16), transparent 60%),
+    var(--lg-sheen) !important;
+  transition:--lg-px .28s ease-out, --lg-py .28s ease-out,
+             box-shadow .2s ease, transform .2s ease !important;
+}
+
+/* spring press flex on every glass control */
+:root[data-theme-name="liquidglass"] button,
+:root[data-theme-name="liquidglass"] .btn{
+  transition:transform .2s cubic-bezier(.22,1,.36,1),
+             filter .18s ease, box-shadow .18s ease, background .18s ease !important;
+}
+:root[data-theme-name="liquidglass"] button:active,
+:root[data-theme-name="liquidglass"] .btn:active{ transform:scale(.955) !important; }
+
+/* primary buttons: a light band sweeps across on hover */
+@keyframes lg-sweep{
+  from{ background-position:-160% 0, 0 0, 0 0; }
+  to{   background-position: 260% 0, 0 0, 0 0; }
+}
+:root[data-theme-name="liquidglass"] .send-btn,
+:root[data-theme-name="liquidglass"] button.primary,
+:root[data-theme-name="liquidglass"] .btn-primary,
+:root[data-theme-name="liquidglass"] #send-btn{
+  background-image:
+    linear-gradient(105deg, transparent 38%, rgba(255,255,255,.38) 50%, transparent 62%),
+    linear-gradient(180deg, rgba(255,255,255,.30), transparent 45%),
+    linear-gradient(135deg, var(--lg-accent), var(--lg-accent2)) !important;
+  background-size:250% 100%, auto, auto !important;
+  background-position:-160% 0, 0 0, 0 0 !important;
+  background-repeat:no-repeat !important;
+}
+:root[data-theme-name="liquidglass"] .send-btn:hover,
+:root[data-theme-name="liquidglass"] button.primary:hover,
+:root[data-theme-name="liquidglass"] .btn-primary:hover,
+:root[data-theme-name="liquidglass"] #send-btn:hover{
+  animation:lg-sweep .85s ease;
+}
+
+/* active send button breathes a soft crimson glow */
+@keyframes lg-breathe{
+  0%,100%{ box-shadow:0 6px 20px rgba(255,90,44,.38), inset 0 1px 0 rgba(255,255,255,.5); }
+  50%{     box-shadow:0 8px 30px rgba(255,90,44,.58), inset 0 1px 0 rgba(255,255,255,.62); }
+}
+:root[data-theme-name="liquidglass"] #send-btn.is-busy,
+:root[data-theme-name="liquidglass"] .send-btn.is-busy{ animation:lg-breathe 2.2s ease-in-out infinite; }
+
+/* respect reduced-motion: kill every flourish + the pointer tween */
+@media (prefers-reduced-motion: reduce){
+  :root[data-theme-name="liquidglass"] *{ transition:none !important; animation:none !important; }
+}
